@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dramatic Learning Academy — Bridges Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--bg3:#141414;--b:#1e1e1e;
+  --mu:#444;--di:#777;--tx:#ccc8c0;--wh:#f4f1ea;
+  --go:#c9a84c;--gl:#e8c97a;--gd:rgba(201,168,76,.10);--gb:rgba(201,168,76,.28);
+  --red:#c0392b;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Montserrat',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gb);border-radius:2px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+#nav.scrolled{background:rgba(8,8,8,.96);backdrop-filter:blur(14px);border-bottom-color:var(--b)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;color:var(--wh);letter-spacing:.1em}
+.nav-logo span{color:var(--go)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--di);transition:color .2s}
+.nav-links a:hover{color:var(--go)}
+.nav-lt{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--b);border-radius:4px;overflow:hidden}
+.nav-lb{background:transparent;border:none;color:var(--di);font-family:'Montserrat',sans-serif;font-size:9px;font-weight:500;letter-spacing:.14em;padding:6px 12px;cursor:pointer;transition:background .2s,color .2s}
+.nav-lb.active{background:var(--go);color:var(--bg)}
+.nav-cta{background:transparent;border:1px solid var(--go);color:var(--go);font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:9px 20px;cursor:pointer;transition:background .25s,color .25s}
+.nav-cta:hover{background:var(--go);color:var(--bg)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:100px 48px 80px;position:relative;overflow:hidden;text-align:center}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,.07) 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--b) 1px,transparent 1px),linear-gradient(90deg,var(--b) 1px,transparent 1px);background-size:80px 80px;opacity:.25;pointer-events:none}
+.hero-eyebrow{font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:var(--go);opacity:.7;margin-bottom:24px}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,88px);font-weight:300;color:var(--wh);line-height:1.03;letter-spacing:-.01em;max-width:860px}
+.hero-title em{font-style:italic;color:var(--gl)}
+.hero-rule{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--go),transparent);margin:28px auto}
+.hero-sub{font-size:14px;font-weight:300;color:var(--di);max-width:520px;line-height:1.85;margin-bottom:52px}
+
+/* ── PATH CARDS ── */
+.path-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;max-width:980px;margin-top:4px}
+.pc{background:var(--bg2);border:1px solid var(--b);padding:32px 28px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;text-align:left}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--go);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.pc:hover::before,.pc.active::before{transform:scaleX(1)}
+.pc:hover,.pc.active{border-color:var(--gb);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.pc-icon{font-size:28px;margin-bottom:16px;display:block}
+.pc-tag{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--go);margin-bottom:8px;opacity:.7}
+.pc-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--wh);margin-bottom:10px;line-height:1.2}
+.pc-desc{font-size:11.5px;color:var(--di);line-height:1.75;margin-bottom:20px}
+.pc-btn{display:inline-flex;align-items:center;gap:8px;font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--go);border:1px solid var(--gb);padding:10px 18px;transition:background .25s,color .25s}
+.pc:hover .pc-btn,.pc.active .pc-btn{background:var(--go);color:var(--bg)}
+.pc-btn-arrow{font-size:11px;transition:transform .2s}
+.pc:hover .pc-btn-arrow{transform:translateX(3px)}
+
+/* ── SECTION BASE ── */
+.section{padding:88px 48px;border-top:1px solid var(--b)}
+.section.dark{background:var(--bg2)}
+.sec-tag{font-size:8.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--go);opacity:.65;margin-bottom:10px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,52px);font-weight:300;color:var(--wh);line-height:1.1;letter-spacing:-.01em}
+.sec-rule{width:44px;height:1px;background:var(--go);margin:20px 0;opacity:.45}
+.sec-intro{max-width:600px;font-size:13.5px;font-weight:300;color:var(--di);line-height:1.9}
+.sec-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+/* ── ABOUT GRID ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1100px;margin:0 auto}
+.about-visual{position:relative}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--go);color:var(--bg);padding:20px;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;letter-spacing:.08em;line-height:1.3}
+
+/* ── MODEL CARDS ── */
+.model-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;max-width:1100px;margin-left:auto;margin-right:auto}
+.mc2{padding:28px 24px;border:1px solid var(--b);border-bottom:3px solid var(--go);background:var(--bg3);position:relative}
+.mc2-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--go);opacity:.14;position:absolute;top:12px;right:16px;line-height:1}
+.mc2-tag{font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--go);margin-bottom:8px;opacity:.7}
+.mc2-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--wh);margin-bottom:10px}
+.mc2-desc{font-size:11.5px;color:var(--di);line-height:1.75}
+.mc2-steps{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.mc2-step{font-size:9px;letter-spacing:.08em;background:var(--gd);border:1px solid var(--gb);color:var(--go);padding:4px 9px}
+
+/* ── STATS BAR ── */
+.stats-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:1100px;margin:52px auto 0;border:1px solid var(--b)}
+.stat-item{padding:28px 20px;text-align:center;background:var(--bg3);border-right:1px solid var(--b)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);font-weight:300;color:var(--go);line-height:1;display:block;margin-bottom:8px}
+.stat-lbl{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--di);line-height:1.4}
+
+/* ── PATH SECTIONS ── */
+.path-section{padding:88px 48px;border-top:1px solid var(--b);scroll-margin-top:64px}
+.path-section.alt{background:var(--bg2)}
+.path-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;max-width:1100px;margin:0 auto}
+.path-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gb);padding:7px 16px;margin-bottom:22px}
+.path-badge span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--go)}
+.path-for{font-size:11.5px;color:var(--di);line-height:1.8;margin-top:16px}
+.path-for strong{color:var(--wh);font-weight:400}
+.path-points{list-style:none;margin-top:22px}
+.path-points li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--b);font-size:11.5px;color:var(--di)}
+.path-points li::before{content:'◆';color:var(--go);font-size:7px;margin-top:5px;flex-shrink:0}
+
+/* ── FORM ── */
+.form-box{background:var(--bg3);border:1px solid var(--b);padding:36px 32px}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--wh);margin-bottom:6px;letter-spacing:.02em}
+.form-sub{font-size:11px;color:var(--di);margin-bottom:26px;letter-spacing:.04em}
+.form-row{margin-bottom:16px}
+.form-row label{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--go);margin-bottom:7px;opacity:.8}
+.form-row input,.form-row select,.form-row textarea{width:100%;background:var(--bg);border:1px solid var(--b);color:var(--wh);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:300;padding:11px 14px;outline:none;transition:border-color .25s;-webkit-appearance:none}
+.form-row textarea{resize:vertical;min-height:96px;line-height:1.7}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--go)}
+.form-row input::placeholder,.form-row textarea::placeholder{color:var(--mu)}
+.form-row select option{background:var(--bg2);color:var(--wh)}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-submit{width:100%;background:transparent;border:1px solid var(--go);color:var(--go);font-family:'Montserrat',sans-serif;font-size:10px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;padding:14px;cursor:pointer;margin-top:8px;transition:background .3s,color .3s}
+.form-submit:hover{background:var(--go);color:var(--bg)}
+.form-note{font-size:9.5px;color:var(--mu);margin-top:10px;text-align:center;line-height:1.5}
+
+/* ── WHY WORKS ── */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:56px;max-width:1100px;margin:44px auto 0;align-items:start}
+.pyr-mini{width:100%}
+.pyr-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--b)}
+.pyr-pct{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--go);min-width:48px;text-align:right}
+.pyr-bar-wrap{flex:1;height:3px;background:var(--b);border-radius:2px}
+.pyr-bar{height:100%;background:var(--go);border-radius:2px;transition:width 1.2s ease}
+.pyr-label{font-size:11px;color:var(--tx);min-width:160px}
+.pyr-row.highlight{background:var(--gd);margin:0 -12px;padding:11px 12px}
+.pyr-row.highlight .pyr-pct{color:var(--gl)}
+.pyr-row.highlight .pyr-label{color:var(--wh);font-weight:500}
+
+/* ── FOOTER ── */
+#footer{padding:44px 48px;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--wh);letter-spacing:.1em}
+.ft-logo span{color:var(--go)}
+.ft-links{display:flex;gap:20px;flex-wrap:wrap}
+.ft-links a{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--di);transition:color .2s}
+.ft-links a:hover{color:var(--go)}
+.ft-copy{font-size:9px;letter-spacing:.08em;color:var(--mu)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #nav{padding:0 24px}
+  .nav-links{display:none}
+  .path-cards,.model-strip,.stats-bar,.about-grid,.path-layout,.why-grid{grid-template-columns:1fr}
+  .section,.path-section{padding:56px 24px}
+  #hero{padding:90px 24px 60px}
+  .form-2col{grid-template-columns:1fr}
+  #footer{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">DLA <span>·</span> Bridges Africa</div>
+  <div class="nav-links">
+    <a href="#about" data-en="About" data-fr="À Propos">About</a>
+    <a href="#why" data-en="Why It Works" data-fr="Pourquoi Ça Marche">Why It Works</a>
+    <a href="#impact" data-en="Impact" data-fr="Impact">Impact</a>
+    <a href="#partners" data-en="Partners" data-fr="Partenaires">Partners</a>
+    <a href="#participants" data-en="Apply" data-fr="Candidater">Apply</a>
+    <a href="#funders" data-en="Support" data-fr="Soutenir">Support</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="nav-lt">
+      <button class="nav-lb active" onclick="setLang('en')">EN</button>
+      <button class="nav-lb" onclick="setLang('fr')">FR</button>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('participants').scrollIntoView({behavior:'smooth'})" data-en="Apply Now" data-fr="Candidater">Apply Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow reveal" data-en="Bridges Africa · Dramatic Learning Academy" data-fr="Bridges Africa · Académie d'Apprentissage Dramatique">Bridges Africa · Dramatic Learning Academy</div>
+  <h1 class="hero-title reveal reveal-delay-1">
+    <span data-en="Where <em>Drama</em> Becomes<br>the Engine of Learning" data-fr="Là Où le <em>Drame</em> Devient<br>le Moteur de l'Apprentissage">Where <em>Drama</em> Becomes<br>the Engine of Learning</span>
+  </h1>
+  <div class="hero-rule reveal reveal-delay-2"></div>
+  <p class="hero-sub reveal reveal-delay-2" data-en="A transformative educational program using theatrical frameworks to build confidence, critical thinking, and real-world capability across Francophone West Africa." data-fr="Un programme éducatif transformateur utilisant des cadres théâtraux pour développer la confiance, la pensée critique et les capacités réelles à travers l'Afrique de l'Ouest francophone.">A transformative educational program using theatrical frameworks to build confidence, critical thinking, and real-world capability across Francophone West Africa.</p>
+
+  <!-- THREE PATH CARDS -->
+  <div class="path-cards reveal reveal-delay-3">
+    <div class="pc" onclick="goToPath('partners')">
+      <span class="pc-icon">🏛</span>
+      <div class="pc-tag" data-en="Governments & Institutions" data-fr="Gouvernements & Institutions">Governments & Institutions</div>
+      <div class="pc-title" data-en="Institutional Partners" data-fr="Partenaires Institutionnels">Institutional Partners</div>
+      <p class="pc-desc" data-en="Ministries, universities, and NGOs seeking a proven dramatic learning methodology to transform educational outcomes at scale." data-fr="Ministères, universités et ONG recherchant une méthodologie d'apprentissage dramatique éprouvée pour transformer les résultats éducatifs à grande échelle.">Ministries, universities, and NGOs seeking a proven dramatic learning methodology to transform educational outcomes at scale.</p>
+      <div class="pc-btn"><span data-en="Request a Briefing" data-fr="Demander un Briefing">Request a Briefing</span><span class="pc-btn-arrow">→</span></div>
+    </div>
+    <div class="pc" onclick="goToPath('participants')">
+      <span class="pc-icon">🎭</span>
+      <div class="pc-tag" data-en="Young Adults · Ages 18–35" data-fr="Jeunes Adultes · 18–35 ans">Young Adults · Ages 18–35</div>
+      <div class="pc-title" data-en="Program Participants" data-fr="Participants au Programme">Program Participants</div>
+      <p class="pc-desc" data-en="Individuals ready to develop their voice, leadership, and creative confidence through drama-based learning in a transformative cohort experience." data-fr="Individus prêts à développer leur voix, leur leadership et leur confiance créative à travers l'apprentissage par le drame.">Individuals ready to develop their voice, leadership, and creative confidence through drama-based learning in a transformative cohort experience.</p>
+      <div class="pc-btn"><span data-en="Apply to DLA" data-fr="Candidater au DLA">Apply to DLA</span><span class="pc-btn-arrow">→</span></div>
+    </div>
+    <div class="pc" onclick="goToPath('funders')">
+      <span class="pc-icon">✦</span>
+      <div class="pc-tag" data-en="Donors & Foundations" data-fr="Donateurs & Fondations">Donors & Foundations</div>
+      <div class="pc-title" data-en="Program Supporters" data-fr="Soutiens du Programme">Program Supporters</div>
+      <p class="pc-desc" data-en="Foundations and individuals who believe in the power of arts-based education to create lasting social transformation in underserved communities." data-fr="Fondations et individus qui croient au pouvoir de l'éducation artistique pour créer une transformation sociale durable dans les communautés mal desservies.">Foundations and individuals who believe in the power of arts-based education to create lasting social transformation in underserved communities.</p>
+      <div class="pc-btn"><span data-en="Support Phase 2" data-fr="Soutenir Phase 2">Support Phase 2</span><span class="pc-btn-arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT DLA -->
+<section id="about" class="section dark">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="about-grid">
+      <div>
+        <div class="sec-tag reveal" data-en="About the Program" data-fr="À Propos du Programme">About the Program</div>
+        <h2 class="sec-title reveal" data-en="Drama as a Methodology,<br>Not a Performance" data-fr="Le Drame comme Méthodologie,<br>Pas une Performance">Drama as a Methodology,<br>Not a Performance</h2>
+        <div class="sec-rule reveal"></div>
+        <p class="sec-intro reveal" data-en="The Dramatic Learning Academy (DLA) is a flagship program of Bridges Africa — a US-registered 501(c)(3) with dual accreditation in Côte d'Ivoire. DLA applies theatrical structure to real-world education: turning learners into active storytellers of their own transformation." data-fr="L'Académie d'Apprentissage Dramatique (DLA) est un programme phare de Bridges Africa — une organisation 501(c)(3) américaine avec double accréditation en Côte d'Ivoire. Le DLA applique la structure théâtrale à l'éducation réelle: transformant les apprenants en conteurs actifs de leur propre transformation.">The Dramatic Learning Academy (DLA) is a flagship program of Bridges Africa — a US-registered 501(c)(3) with dual accreditation in Côte d'Ivoire. DLA applies theatrical structure to real-world education: turning learners into active storytellers of their own transformation.</p>
+        <p class="sec-intro reveal" style="margin-top:16px" data-en="Phase 1 launched at INSAAC (Abidjan) with 84 certified participants, 92% satisfaction, and 4 ministry agreements. Phase 2 targets 10x the reach." data-fr="La Phase 1 a été lancée à l'INSAAC (Abidjan) avec 84 participants certifiés, 92% de satisfaction et 4 accords ministériels. La Phase 2 vise 10 fois plus de portée.">Phase 1 launched at INSAAC (Abidjan) with 84 certified participants, 92% satisfaction, and 4 ministry agreements. Phase 2 targets 10x the reach.</p>
+      </div>
+      <div class="about-visual reveal">
+        <div style="background:var(--bg3);border:1px solid var(--b);padding:40px;position:relative">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--wh);line-height:1.1;margin-bottom:24px">
+            <em style="color:var(--gl)">84</em> learners.<br>
+            <em style="color:var(--gl)">92%</em> satisfied.<br>
+            <em style="color:var(--gl)">4</em> ministries.
+          </div>
+          <div style="font-size:11.5px;color:var(--di);line-height:1.8" data-en="Phase 1 results — Abidjan, Côte d'Ivoire · 2024–2025" data-fr="Résultats Phase 1 — Abidjan, Côte d'Ivoire · 2024–2025">Phase 1 results — Abidjan, Côte d'Ivoire · 2024–2025</div>
+          <div class="about-badge">
+            <span data-en="Phase 2<br>Now Open" data-fr="Phase 2<br>Ouverte">Phase 2<br>Now Open</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREE MODELS -->
+    <div style="margin-top:56px">
+      <div class="sec-tag reveal" style="text-align:center" data-en="The Three Frameworks" data-fr="Les Trois Cadres">The Three Frameworks</div>
+      <h3 class="sec-title reveal" style="text-align:center;margin-bottom:4px" data-en="How DLA Structures Transformation" data-fr="Comment DLA Structure la Transformation">How DLA Structures Transformation</h3>
+    </div>
+    <div class="model-strip">
+      <div class="mc2 reveal">
+        <div class="mc2-num">01</div>
+        <div class="mc2-tag" data-en="Natural Model" data-fr="Modèle Naturel">Natural Model</div>
+        <div class="mc2-title" data-en="The Arc of Real Life" data-fr="L'Arc de la Vraie Vie">The Arc of Real Life</div>
+        <p class="mc2-desc" data-en="Maps the authentic human journey from current reality, through challenge and discovery, to transformation. The foundation underlying all dramatic structures." data-fr="Cartographie le voyage humain authentique de la réalité actuelle, à travers le défi et la découverte, vers la transformation.">Maps the authentic human journey from current reality, through challenge and discovery, to transformation.</p>
+        <div class="mc2-steps">
+          <span class="mc2-step" data-en="Your Life" data-fr="Votre Vie">Your Life</span>
+          <span class="mc2-step" data-en="Obstacle" data-fr="Obstacle">Obstacle</span>
+          <span class="mc2-step" data-en="Discovery" data-fr="Découverte">Discovery</span>
+          <span class="mc2-step" data-en="New Life" data-fr="Nouvelle Vie">New Life</span>
+        </div>
+      </div>
+      <div class="mc2 reveal reveal-delay-1">
+        <div class="mc2-num">02</div>
+        <div class="mc2-tag" data-en="Theatrical Model" data-fr="Modèle Théâtral">Theatrical Model</div>
+        <div class="mc2-title" data-en="Freytag's Dramatic Arc" data-fr="L'Arc Dramatique de Freytag">Freytag's Dramatic Arc</div>
+        <p class="mc2-desc" data-en="The classic structure of powerful storytelling — exposition, rising tension, climax, resolution — applied to educational design for maximum emotional impact." data-fr="La structure classique de la narration puissante — exposition, tension croissante, climax, résolution — appliquée à la conception éducative.">The classic structure of powerful storytelling applied to educational design for maximum emotional impact.</p>
+        <div class="mc2-steps">
+          <span class="mc2-step" data-en="Exposition" data-fr="Exposition">Exposition</span>
+          <span class="mc2-step" data-en="Climax" data-fr="Climax">Climax</span>
+          <span class="mc2-step" data-en="Resolution" data-fr="Résolution">Resolution</span>
+        </div>
+      </div>
+      <div class="mc2 reveal reveal-delay-2">
+        <div class="mc2-num">03</div>
+        <div class="mc2-tag" data-en="Educational Model" data-fr="Modèle Éducatif">Educational Model</div>
+        <div class="mc2-title" data-en="The Learning Journey" data-fr="Le Parcours d'Apprentissage">The Learning Journey</div>
+        <p class="mc2-desc" data-en="Applies dramatic structure to pedagogy — from the learner's baseline through the hook, step-by-step mastery, and objective toward a transformed new capability." data-fr="Applique la structure dramatique à la pédagogie — de la ligne de base de l'apprenant à travers l'accroche, la maîtrise étape par étape, jusqu'à une nouvelle capacité transformée.">Applies dramatic structure to pedagogy — from the learner's baseline through guided mastery to a transformed new capability.</p>
+        <div class="mc2-steps">
+          <span class="mc2-step" data-en="Hook" data-fr="Accroche">Hook</span>
+          <span class="mc2-step" data-en="Process" data-fr="Processus">Process</span>
+          <span class="mc2-step" data-en="New Life" data-fr="Nouvelle Vie">New Life</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT WORKS -->
+<section id="why" class="section">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="sec-center">
+      <div class="sec-tag reveal" data-en="The Science Behind DLA" data-fr="La Science Derrière DLA">The Science Behind DLA</div>
+      <h2 class="sec-title reveal" data-en="Why Dramatic Learning Outperforms<br>Traditional Education" data-fr="Pourquoi l'Apprentissage Dramatique Surpasse<br>l'Éducation Traditionnelle">Why Dramatic Learning Outperforms<br>Traditional Education</h2>
+      <div class="sec-rule reveal"></div>
+      <p class="sec-intro reveal" data-en="Edgar Dale's Pyramid of Experience quantifies what educators have long observed: active, participatory methods produce dramatically higher retention than passive ones. DLA is engineered around the top three tiers." data-fr="La Pyramide d'Expérience d'Edgar Dale quantifie ce que les éducateurs ont longtemps observé: les méthodes actives et participatives produisent une rétention bien plus élevée que les méthodes passives.">Edgar Dale's Pyramid of Experience quantifies what educators have long observed: active, participatory methods produce dramatically higher retention. DLA is engineered around the top three tiers.</p>
+    </div>
+    <div class="why-grid">
+      <div>
+        <div class="pyr-mini reveal">
+          <div class="pyr-row"><span class="pyr-pct">10%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:10%" data-w="10"></div></div><span class="pyr-label" data-en="Reading" data-fr="Lecture">Reading</span></div>
+          <div class="pyr-row"><span class="pyr-pct">20%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:20%" data-w="20"></div></div><span class="pyr-label" data-en="Listening" data-fr="Écoute">Listening</span></div>
+          <div class="pyr-row"><span class="pyr-pct">30%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:30%" data-w="30"></div></div><span class="pyr-label" data-en="Looking at Charts" data-fr="Observation de Schémas">Looking at Charts</span></div>
+          <div class="pyr-row"><span class="pyr-pct">40%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:40%" data-w="40"></div></div><span class="pyr-label" data-en="Watching Film" data-fr="Regarder un Film">Watching Film</span></div>
+          <div class="pyr-row"><span class="pyr-pct">50%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:50%" data-w="50"></div></div><span class="pyr-label" data-en="Demonstration" data-fr="Démonstration">Demonstration</span></div>
+          <div class="pyr-row highlight"><span class="pyr-pct">60%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:60%;background:var(--gl)" data-w="60"></div></div><span class="pyr-label" data-en="Discussion ← DLA" data-fr="Discussion ← DLA">Discussion ← DLA</span></div>
+          <div class="pyr-row highlight"><span class="pyr-pct">70%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:70%;background:var(--gl)" data-w="70"></div></div><span class="pyr-label" data-en="Presentation ← DLA" data-fr="Présentation ← DLA">Presentation ← DLA</span></div>
+          <div class="pyr-row highlight"><span class="pyr-pct">80%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:80%;background:var(--go)" data-w="80"></div></div><span class="pyr-label" data-en="Role Play ← DLA Core" data-fr="Jeu de Rôle ← DLA Core">Role Play ← DLA Core</span></div>
+          <div class="pyr-row highlight"><span class="pyr-pct">90%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:90%;background:var(--go)" data-w="90"></div></div><span class="pyr-label" data-en="Simulating ← DLA Core" data-fr="Simulation ← DLA Core">Simulating ← DLA Core</span></div>
+          <div class="pyr-row highlight"><span class="pyr-pct">100%</span><div class="pyr-bar-wrap"><div class="pyr-bar" style="width:100%;background:var(--go)" data-w="100"></div></div><span class="pyr-label" data-en="Real Experience ← DLA" data-fr="Expérience Réelle ← DLA">Real Experience ← DLA</span></div>
+        </div>
+        <p style="font-size:10px;color:var(--mu);margin-top:12px;font-style:italic" data-en="Based on Edgar Dale's Cone of Experience (1969)" data-fr="Basé sur le Cône d'Expérience d'Edgar Dale (1969)">Based on Edgar Dale's Cone of Experience (1969)</p>
+      </div>
+      <div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="mc2 reveal" style="border-bottom-color:var(--go)">
+            <div class="mc2-title" data-en="The Self-Image Wheel" data-fr="La Roue de l'Image de Soi">The Self-Image Wheel</div>
+            <p class="mc2-desc" data-en="DLA activates a proven psychological cycle: Encouragement → Confidence → Effort → Accomplishment → Success → Satisfaction — reinforcing positive identity at every stage of learning." data-fr="DLA active un cycle psychologique éprouvé: Encouragement → Confiance → Effort → Accomplissement → Succès → Satisfaction — renforçant l'identité positive à chaque étape.">DLA activates a proven psychological cycle: Encouragement → Confidence → Effort → Accomplishment → Success → Satisfaction.</p>
+          </div>
+          <div class="mc2 reveal reveal-delay-1" style="border-bottom-color:var(--go)">
+            <div class="mc2-title" data-en="Teaching in the Nexus" data-fr="Enseigner dans le Nexus">Teaching in the Nexus</div>
+            <p class="mc2-desc" data-en="DLA's Nexus framework reaches all four Keirsey temperament types simultaneously — Rationals (NT), Idealists (NF), Guardians (SJ), and Artisans (SP) — ensuring no learner is left behind." data-fr="Le cadre Nexus du DLA atteint simultanément les quatre types de tempérament de Keirsey — Rationnels, Idéalistes, Gardiens et Artisans — garantissant qu'aucun apprenant n'est laissé de côté.">DLA's Nexus framework reaches all four Keirsey temperament types simultaneously — ensuring no learner is left behind.</p>
+          </div>
+          <div class="mc2 reveal reveal-delay-2" style="border-bottom-color:var(--go)">
+            <div class="mc2-title" data-en="5 Nexus Principles" data-fr="5 Principes du Nexus">5 Nexus Principles</div>
+            <div class="mc2-steps" style="flex-direction:column;gap:8px;margin-top:10px">
+              <span class="mc2-step" style="display:block;width:100%" data-en="01 · Do Something Different" data-fr="01 · Faire Quelque Chose de Différent">01 · Do Something Different</span>
+              <span class="mc2-step" style="display:block;width:100%" data-en="02 · Choice" data-fr="02 · Choix">02 · Choice</span>
+              <span class="mc2-step" style="display:block;width:100%" data-en="03 · Connect to Values" data-fr="03 · Connexion aux Valeurs">03 · Connect to Values</span>
+              <span class="mc2-step" style="display:block;width:100%" data-en="04 · Humor" data-fr="04 · Humour">04 · Humor</span>
+              <span class="mc2-step" style="display:block;width:100%" data-en="05 · Elevate Thoughts" data-fr="05 · Élever les Pensées">05 · Elevate Thoughts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STATS -->
+<section id="impact" class="section dark">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="sec-center">
+      <div class="sec-tag reveal" data-en="Phase 1 Results · 2024–2025" data-fr="Résultats Phase 1 · 2024–2025">Phase 1 Results · 2024–2025</div>
+      <h2 class="sec-title reveal" data-en="Proof of Concept.<br>Now Scaling." data-fr="Preuve de Concept.<br>En cours de Mise à l'Échelle.">Proof of Concept.<br>Now Scaling.</h2>
+      <div class="sec-rule reveal"></div>
+      <p class="sec-intro reveal" data-en="DLA Phase 1 launched at INSAAC, Abidjan — producing measurable results that secured 4 ministry agreements and validated the program for national and regional expansion." data-fr="La Phase 1 du DLA a été lancée à l'INSAAC, Abidjan — produisant des résultats mesurables qui ont sécurisé 4 accords ministériels et validé le programme pour une expansion nationale et régionale.">DLA Phase 1 launched at INSAAC, Abidjan — producing measurable results that secured 4 ministry agreements and validated the program for national expansion.</p>
+    </div>
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <span class="stat-num" data-count="84">84</span>
+        <span class="stat-lbl" data-en="Certified<br>Participants" data-fr="Participants<br>Certifiés">Certified<br>Participants</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="92">92%</span>
+        <span class="stat-lbl" data-en="Participant<br>Satisfaction" data-fr="Satisfaction des<br>Participants">Participant<br>Satisfaction</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="4">4</span>
+        <span class="stat-lbl" data-en="Ministry<br>Agreements" data-fr="Accords<br>Ministériels">Ministry<br>Agreements</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10K+</span>
+        <span class="stat-lbl" data-en="Indirect<br>Beneficiaries" data-fr="Bénéficiaires<br>Indirects">Indirect<br>Beneficiaries</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">$46K</span>
+        <span class="stat-lbl" data-en="Deployed<br>Phase 1" data-fr="Déployé<br>Phase 1">Deployed<br>Phase 1</span>
+      </div>
+    </div>
+    <div style="margin-top:36px;text-align:center">
+      <p style="font-size:11.5px;color:var(--di)" data-en="Phase 2 Budget: $190,909 · Target: 10x Reach · Timeline: 2025–2026" data-fr="Budget Phase 2 : 190 909 $ · Objectif : 10x Portée · Calendrier : 2025–2026">Phase 2 Budget: $190,909 · Target: 10x Reach · Timeline: 2025–2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- PATH 1: PARTNERS -->
+<section id="partners" class="path-section">
+  <div class="path-layout">
+    <div>
+      <div class="path-badge reveal"><span>🏛</span><span data-en="Institutional Partners" data-fr="Partenaires Institutionnels">Institutional Partners</span></div>
+      <h2 class="sec-title reveal" data-en="Partner with DLA to<br>Transform Education at Scale" data-fr="S'associer au DLA pour<br>Transformer l'Éducation à Grande Échelle">Partner with DLA to<br>Transform Education at Scale</h2>
+      <div class="sec-rule reveal"></div>
+      <p class="path-for reveal" data-en="For <strong>ministries of education, universities, NGOs, and international development organizations</strong> seeking a validated, methodology-driven program with measurable outcomes." data-fr="Pour les <strong>ministères de l'éducation, universités, ONG et organisations de développement international</strong> recherchant un programme validé avec des résultats mesurables.">For <strong>ministries of education, universities, NGOs, and international development organizations</strong> seeking a validated, methodology-driven program with measurable outcomes.</p>
+      <ul class="path-points reveal">
+        <li data-en="Dual US/Côte d'Ivoire accreditation (EIN 85-0812199 · N°0047/MIS/DGAT)" data-fr="Double accréditation US/Côte d'Ivoire (EIN 85-0812199 · N°0047/MIS/DGAT)">Dual US/Côte d'Ivoire accreditation</li>
+        <li data-en="Proven Phase 1 outcomes — 84 participants, 92% satisfaction, 4 ministry agreements" data-fr="Résultats Phase 1 éprouvés — 84 participants, 92% de satisfaction, 4 accords ministériels">Proven Phase 1 outcomes — 84 participants, 4 ministry agreements</li>
+        <li data-en="Academic partnerships: Prof. Georges D. Nelson (BYU) · Prof. Koné (UFHB)" data-fr="Partenariats académiques: Prof. Georges D. Nelson (BYU) · Prof. Koné (UFHB)">Academic partnerships: BYU · Université Félix Houphouët-Boigny</li>
+        <li data-en="Full curriculum documentation available under NDA" data-fr="Documentation complète du curriculum disponible sous NDA">Full curriculum documentation available under NDA</li>
+        <li data-en="In-country team in Abidjan-Cocody for on-ground coordination" data-fr="Équipe locale à Abidjan-Cocody pour la coordination sur le terrain">In-country team in Abidjan-Cocody for on-ground coordination</li>
+        <li data-en="Designed for ECOWAS/UEMOA regional scalability" data-fr="Conçu pour la scalabilité régionale CEDEAO/UEMOA">Designed for ECOWAS/UEMOA regional scalability</li>
+      </ul>
+    </div>
+    <div>
+      <div class="form-box reveal">
+        <div class="form-title" data-en="Request a Program Briefing" data-fr="Demander un Briefing du Programme">Request a Program Briefing</div>
+        <div class="form-sub" data-en="Our team will contact you within 48 hours." data-fr="Notre équipe vous contactera dans les 48 heures.">Our team will contact you within 48 hours.</div>
+        <form action="https://formspree.io/f/mzdwyoer" method="POST">
+          <div class="form-2col">
+            <div class="form-row"><label data-en="First Name" data-fr="Prénom">First Name</label><input type="text" name="first_name" placeholder="Jean" required/></div>
+            <div class="form-row"><label data-en="Last Name" data-fr="Nom">Last Name</label><input type="text" name="last_name" placeholder="Kouassi" required/></div>
+          </div>
+          <div class="form-row"><label data-en="Organization" data-fr="Organisation">Organization</label><input type="text" name="organization" placeholder="Ministry of Education / University…" required/></div>
+          <div class="form-row"><label data-en="Role / Title" data-fr="Rôle / Titre">Role / Title</label><input type="text" name="role" placeholder="Director, Minister, Dean…"/></div>
+          <div class="form-row"><label data-en="Country" data-fr="Pays">Country</label>
+            <select name="country">
+              <option value="" data-en="Select country" data-fr="Sélectionner un pays">Select country</option>
+              <option>Côte d'Ivoire</option><option>Sénégal</option><option>Mali</option><option>Burkina Faso</option><option>Ghana</option><option>Guinée</option><option>Togo</option><option>Bénin</option><option>Niger</option><option>United States</option><option>France</option><option data-en="Other" data-fr="Autre">Other</option>
+            </select>
+          </div>
+          <div class="form-row"><label data-en="Email Address" data-fr="Adresse Email">Email Address</label><input type="email" name="email" placeholder="you@organization.org" required/></div>
+          <div class="form-row"><label data-en="Message (optional)" data-fr="Message (optionnel)">Message (optional)</label><textarea name="message" data-en="How could DLA serve your institution?" data-fr="Comment DLA pourrait-il servir votre institution?" placeholder="How could DLA serve your institution?"></textarea></div>
+          <button type="submit" class="form-submit" data-en="SEND BRIEFING REQUEST" data-fr="ENVOYER LA DEMANDE">SEND BRIEFING REQUEST</button>
+          <p class="form-note" data-en="© 2026 Bridges Africa · EIN 85-0812199 · All information treated confidentially." data-fr="© 2026 Bridges Africa · EIN 85-0812199 · Toutes les informations traitées confidentiellement.">© 2026 Bridges Africa · EIN 85-0812199 · All information treated confidentially.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATH 2: PARTICIPANTS -->
+<section id="participants" class="path-section alt">
+  <div class="path-layout">
+    <div>
+      <div class="path-badge reveal"><span>🎭</span><span data-en="Program Participants" data-fr="Participants au Programme">Program Participants</span></div>
+      <h2 class="sec-title reveal" data-en="Apply to DLA Phase 2 —<br>Your Story Begins Here" data-fr="Candidater au DLA Phase 2 —<br>Votre Histoire Commence Ici">Apply to DLA Phase 2 —<br>Your Story Begins Here</h2>
+      <div class="sec-rule reveal"></div>
+      <p class="path-for reveal" data-en="For <strong>young adults aged 18–35</strong> in Côte d'Ivoire and Francophone West Africa who are ready to develop their voice, confidence, and leadership through drama-based experiential learning." data-fr="Pour les <strong>jeunes adultes de 18 à 35 ans</strong> en Côte d'Ivoire et en Afrique de l'Ouest francophone prêts à développer leur voix, leur confiance et leur leadership à travers l'apprentissage par le drame.">For <strong>young adults aged 18–35</strong> in Côte d'Ivoire and Francophone West Africa ready to develop their voice, confidence, and leadership through drama-based learning.</p>
+      <ul class="path-points reveal">
+        <li data-en="Develop confidence, communication, and leadership skills" data-fr="Développer confiance, communication et compétences en leadership">Develop confidence, communication, and leadership skills</li>
+        <li data-en="Certificate of completion from Bridges Africa (US + Côte d'Ivoire accredited)" data-fr="Certificat de completion de Bridges Africa (accrédité US + Côte d'Ivoire)">Certificate of completion — accredited US + Côte d'Ivoire</li>
+        <li data-en="No theatrical experience required — only openness to learn" data-fr="Aucune expérience théâtrale requise — seulement l'ouverture d'apprendre">No theatrical experience required — only openness to grow</li>
+        <li data-en="Expert facilitators with academic partnerships at BYU and UFHB" data-fr="Facilitateurs experts avec partenariats académiques à BYU et l'UFHB">Expert facilitators with academic partnerships at BYU and UFHB</li>
+        <li data-en="Join a cohort of transformation — build lasting connections" data-fr="Rejoindre une cohorte de transformation — construire des connexions durables">Join a cohort of transformation and build lasting connections</li>
+      </ul>
+    </div>
+    <div>
+      <div class="form-box reveal">
+        <div class="form-title" data-en="Apply to DLA Phase 2" data-fr="Candidater au DLA Phase 2">Apply to DLA Phase 2</div>
+        <div class="form-sub" data-en="Applications reviewed on a rolling basis. Limited spots available." data-fr="Candidatures examinées en continu. Places limitées disponibles.">Applications reviewed on a rolling basis. Limited spots available.</div>
+        <form action="https://formspree.io/f/mvzydlkd" method="POST">
+          <div class="form-2col">
+            <div class="form-row"><label data-en="First Name" data-fr="Prénom">First Name</label><input type="text" name="first_name" placeholder="Aminata" required/></div>
+            <div class="form-row"><label data-en="Last Name" data-fr="Nom">Last Name</label><input type="text" name="last_name" placeholder="Traoré" required/></div>
+          </div>
+          <div class="form-2col">
+            <div class="form-row"><label data-en="Age" data-fr="Âge">Age</label><input type="number" name="age" min="18" max="35" placeholder="24" required/></div>
+            <div class="form-row"><label data-en="Country" data-fr="Pays">Country</label>
+              <select name="country" required>
+                <option value="">—</option>
+                <option>Côte d'Ivoire</option><option>Sénégal</option><option>Mali</option><option>Burkina Faso</option><option>Ghana</option><option>Guinée</option><option>Togo</option><option>Bénin</option><option>Niger</option><option data-en="Other" data-fr="Autre">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row"><label data-en="Email Address" data-fr="Adresse Email">Email Address</label><input type="email" name="email" placeholder="you@email.com" required/></div>
+          <div class="form-row"><label data-en="Current Occupation" data-fr="Occupation Actuelle">Current Occupation</label><input type="text" name="occupation" placeholder="Student, professional, artist…"/></div>
+          <div class="form-row"><label data-en="Why do you want to join DLA?" data-fr="Pourquoi voulez-vous rejoindre DLA?">Why do you want to join DLA?</label><textarea name="motivation" data-en="Tell us your story…" data-fr="Partagez votre histoire…" placeholder="Tell us your story…" required></textarea></div>
+          <button type="submit" class="form-submit" data-en="SUBMIT APPLICATION" data-fr="SOUMETTRE LA CANDIDATURE">SUBMIT APPLICATION</button>
+          <p class="form-note" data-en="You will receive a confirmation email within 72 hours." data-fr="Vous recevrez un email de confirmation dans les 72 heures.">You will receive a confirmation email within 72 hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATH 3: FUNDERS -->
+<section id="funders" class="path-section">
+  <div class="path-layout">
+    <div>
+      <div class="path-badge reveal"><span>✦</span><span data-en="Funders & Donors" data-fr="Donateurs & Fondations">Funders & Donors</span></div>
+      <h2 class="sec-title reveal" data-en="Invest in the Transformation<br>of a Generation" data-fr="Investissez dans la Transformation<br>d'une Génération">Invest in the Transformation<br>of a Generation</h2>
+      <div class="sec-rule reveal"></div>
+      <p class="path-for reveal" data-en="For <strong>foundations, corporate social responsibility programs, and individual donors</strong> who believe arts-based education is a powerful lever for social and economic transformation in West Africa." data-fr="Pour les <strong>fondations, programmes RSE et donateurs individuels</strong> qui croient que l'éducation artistique est un levier puissant pour la transformation sociale et économique en Afrique de l'Ouest.">For <strong>foundations, CSR programs, and individual donors</strong> who believe arts-based education is a powerful lever for social transformation in West Africa.</p>
+      <ul class="path-points reveal">
+        <li data-en="US 501(c)(3) — all donations fully tax-deductible for US donors" data-fr="501(c)(3) américaine — tous les dons entièrement déductibles des impôts pour les donateurs américains">US 501(c)(3) — donations fully tax-deductible for US donors</li>
+        <li data-en="Phase 2 target: $190,909 · Expand to 840+ participants (10x Phase 1)" data-fr="Objectif Phase 2: 190 909$ · Expansion à 840+ participants (10x Phase 1)">Phase 2 target: $190,909 · Expand to 840+ participants</li>
+        <li data-en="Full financial transparency — $46,636 deployed in Phase 1 with documented outcomes" data-fr="Transparence financière totale — 46 636$ déployés en Phase 1 avec des résultats documentés">Full financial transparency — $46,636 deployed in Phase 1</li>
+        <li data-en="Named sponsorship opportunities available for major gifts" data-fr="Opportunités de parrainage nommé disponibles pour les dons importants">Named sponsorship opportunities for major gifts</li>
+        <li data-en="Impact reporting: quarterly updates with participant outcomes data" data-fr="Rapport d'impact: mises à jour trimestrielles avec données de résultats des participants">Quarterly impact reporting with participant outcome data</li>
+        <li data-en="Aligned with USAID, MCC, and USTDA educational development priorities" data-fr="Aligné avec les priorités de développement éducatif de l'USAID, MCC et USTDA">Aligned with USAID, MCC, and USTDA development priorities</li>
+      </ul>
+    </div>
+    <div>
+      <div class="form-box reveal">
+        <div class="form-title" data-en="Support DLA Phase 2" data-fr="Soutenir DLA Phase 2">Support DLA Phase 2</div>
+        <div class="form-sub" data-en="Tell us how you'd like to engage. Our team will follow up promptly." data-fr="Dites-nous comment vous souhaitez vous engager. Notre équipe vous contactera rapidement.">Tell us how you'd like to engage. Our team will follow up promptly.</div>
+        <form action="https://formspree.io/f/mnjrlwpk" method="POST">
+          <div class="form-2col">
+            <div class="form-row"><label data-en="First Name" data-fr="Prénom">First Name</label><input type="text" name="first_name" placeholder="Sarah" required/></div>
+            <div class="form-row"><label data-en="Last Name" data-fr="Nom">Last Name</label><input type="text" name="last_name" placeholder="Johnson" required/></div>
+          </div>
+          <div class="form-row"><label data-en="Organization (if applicable)" data-fr="Organisation (si applicable)">Organization (if applicable)</label><input type="text" name="organization" placeholder="Foundation, Company, or Individual"/></div>
+          <div class="form-row"><label data-en="Email Address" data-fr="Adresse Email">Email Address</label><input type="email" name="email" placeholder="you@foundation.org" required/></div>
+          <div class="form-row"><label data-en="How would you like to support DLA?" data-fr="Comment souhaitez-vous soutenir DLA?">How would you like to support DLA?</label>
+            <select name="support_type">
+              <option value="" data-en="Select an option" data-fr="Sélectionner une option">Select an option</option>
+              <option data-en="General donation" data-fr="Don général">General donation</option>
+              <option data-en="Program sponsorship" data-fr="Parrainage de programme">Program sponsorship</option>
+              <option data-en="Grant funding" data-fr="Financement par subvention">Grant funding</option>
+              <option data-en="In-kind support" data-fr="Soutien en nature">In-kind support</option>
+              <option data-en="Explore options" data-fr="Explorer les options">Explore options</option>
+            </select>
+          </div>
+          <div class="form-row"><label data-en="Message" data-fr="Message">Message</label><textarea name="message" data-en="Share your vision for this partnership…" data-fr="Partagez votre vision de ce partenariat…" placeholder="Share your vision for this partnership…"></textarea></div>
+          <button type="submit" class="form-submit" data-en="CONNECT WITH OUR TEAM" data-fr="CONTACTER NOTRE ÉQUIPE">CONNECT WITH OUR TEAM</button>
+          <p class="form-note" data-en="Bridges Africa is a US 501(c)(3) · EIN 85-0812199 · All gifts are tax-deductible." data-fr="Bridges Africa est une 501(c)(3) américaine · EIN 85-0812199 · Tous les dons sont déductibles des impôts.">Bridges Africa is a US 501(c)(3) · EIN 85-0812199 · All gifts are tax-deductible.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="ft-logo">DLA <span>·</span> Bridges Africa</div>
+  <div class="ft-links">
+    <a href="#about" data-en="About" data-fr="À Propos">About</a>
+    <a href="#why" data-en="Why It Works" data-fr="Pourquoi Ça Marche">Why It Works</a>
+    <a href="#impact" data-en="Impact" data-fr="Impact">Impact</a>
+    <a href="#partners" data-en="Partners" data-fr="Partenaires">Partners</a>
+    <a href="#participants" data-en="Apply" data-fr="Candidater">Apply</a>
+    <a href="#funders" data-en="Support" data-fr="Soutenir">Support</a>
+  </div>
+  <div class="ft-copy" data-en="© 2026 Bridges Africa · EIN 85-0812199 · All Rights Reserved" data-fr="© 2026 Bridges Africa · EIN 85-0812199 · Tous droits réservés">© 2026 Bridges Africa · EIN 85-0812199 · All Rights Reserved</div>
+</footer>
+
+<script>
+// ── LANGUAGE ──────────────────────────────────────────────────
+let lang = 'en';
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.nav-lb').forEach((b,i) => b.classList.toggle('active', (i===0&&l==='en')||(i===1&&l==='fr')));
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const txt = el.getAttribute('data-'+l);
+    if (!txt) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = txt;
+    } else if (el.tagName === 'OPTION') {
+      el.textContent = txt;
+    } else {
+      el.innerHTML = txt;
+    }
+  });
+}
+
+// ── NAV SCROLL ────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+// ── PATH NAVIGATION ───────────────────────────────────────────
+function goToPath(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ── STAT COUNTERS ─────────────────────────────────────────────
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.count);
+    if (isNaN(target)) return;
+    const suffix = el.textContent.replace(/[0-9]/g,'');
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 24);
+    co.unobserve(el);
+  });
+}, {threshold: 0.5});
+document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+</script>
+</body>
+</html>
